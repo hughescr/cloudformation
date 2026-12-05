@@ -32,12 +32,6 @@ Outputs:
     Export:
       Name: HughesFamilyOrg-HostedZoneId
 
-  WaysideRdOrgExport:
-    Description: The hosted zone ID for the waysiderd.org domain
-    Value: !Ref WaysideRdOrg
-    Export:
-      Name: WaysideRdOrg-HostedZoneId
-
   ImagineDAOFundExport:
     Description: The hosted zone ID for the imaginedao.fund domain
     Value: !Ref ImagineDAOFund
@@ -94,11 +88,6 @@ Resources:
     Properties:
       Name: "hughes-family.org."
 
-  WaysideRdOrg:
-    Type: "AWS::Route53::HostedZone"
-    Properties:
-      Name: "waysiderd.org."
-
   ImagineDAOFund:
     Type: "AWS::Route53::HostedZone"
     Properties:
@@ -121,5 +110,6 @@ Resources:
 
   PocketJesusOrg:
     Type: "AWS::Route53::HostedZone"
+    DeletionPolicy: Retain
     Properties:
       Name: "pocketjesus.org"
